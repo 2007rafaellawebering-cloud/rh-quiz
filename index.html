@@ -1,146 +1,62 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-  <meta charset="UTF-8">
-  <title>Quiz - Administração e RH</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #f4f6f8;
-      margin: 0;
-      padding: 20px;
+import java.util.Scanner;
+
+public class QuizRH {
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        String[] perguntas = {
+            "1. A missão de uma empresa representa:\nA) Futuro\nB) Propósito atual\nC) Lucros\nD) Estrutura",
+            "2. A visão organizacional indica:\nA) Passado\nB) Futuro desejado\nC) Funcionários\nD) Salário",
+            "3. Valores organizacionais são:\nA) Metas\nB) Regras\nC) Princípios e crenças\nD) Leis",
+            "4. Eficiência significa:\nA) Fazer certo as coisas\nB) Fazer as coisas certas\nC) Fazer rápido\nD) Fazer mais",
+            "5. Eficácia significa:\nA) Fazer correto\nB) Economizar\nC) Atingir objetivos\nD) Fazer rápido",
+            "6. Cargos e salários servem para:\nA) Controlar\nB) Organizar funções e remuneração\nC) Reduzir custos\nD) Punir",
+            "7. O RH do passado era focado em:\nA) Pessoas\nB) Estratégia\nC) Controle burocrático\nD) Inovação"
+        };
+
+        char[] respostas = {'B', 'B', 'C', 'A', 'C', 'B', 'C'};
+
+        String[] explicacoes = {
+            "Missão é o propósito atual da empresa.",
+            "Visão mostra onde a empresa quer chegar.",
+            "Valores são princípios e crenças.",
+            "Eficiência é fazer bem feito.",
+            "Eficácia é atingir objetivos.",
+            "Organiza funções e salários.",
+            "RH antigo era burocrático."
+        };
+
+        int acertos = 0;
+
+        for (int i = 0; i < perguntas.length; i++) {
+            System.out.println(perguntas[i]);
+            System.out.print("Resposta: ");
+            
+            char respostaUsuario = scanner.next().toUpperCase().charAt(0);
+
+            if (respostaUsuario == respostas[i]) {
+                System.out.println("✅ Acertou!");
+                acertos++;
+            } else {
+                System.out.println("❌ Errou!");
+                System.out.println("Resposta correta: " + respostas[i]);
+            }
+
+            System.out.println("💡 Explicação: " + explicacoes[i]);
+            System.out.println("-----------------------------------");
+        }
+
+        System.out.println("\n🎯 Você acertou " + acertos + " de " + perguntas.length);
+
+        if (acertos == perguntas.length) {
+            System.out.println("🔥 Excelente!");
+        } else if (acertos >= 5) {
+            System.out.println("👍 Bom desempenho!");
+        } else {
+            System.out.println("📚 Precisa estudar mais!");
+        }
+
+        scanner.close();
     }
-
-    .container {
-      max-width: 800px;
-      margin: auto;
-      background: white;
-      padding: 20px;
-      border-radius: 10px;
-      box-shadow: 0 0 10px rgba(0,0,0,0.1);
-    }
-
-    h1 {
-      text-align: center;
-    }
-
-    .question {
-      margin-bottom: 20px;
-    }
-
-    button {
-      padding: 10px 20px;
-      border: none;
-      background: #007BFF;
-      color: white;
-      border-radius: 5px;
-      cursor: pointer;
-    }
-
-    button:hover {
-      background: #0056b3;
-    }
-
-    .result {
-      margin-top: 20px;
-      font-size: 18px;
-      font-weight: bold;
-    }
-
-    textarea {
-      width: 100%;
-      height: 80px;
-    }
-  </style>
-</head>
-<body>
-
-<div class="container">
-  <h1>📘 Quiz - Administração e RH</h1>
-
-  <form id="quizForm">
-
-    <!-- Pergunta 1 -->
-    <div class="question">
-      <p>1. Missão, visão e valores:</p>
-      <input type="radio" name="q1" value="0"> Missão define o futuro<br>
-      <input type="radio" name="q1" value="0"> Visão define o presente<br>
-      <input type="radio" name="q1" value="1"> Valores são princípios da empresa<br>
-      <input type="radio" name="q1" value="0"> Missão é só financeira<br>
-    </div>
-
-    <!-- Pergunta 2 -->
-    <div class="question">
-      <p>2. Eficiência e eficácia:</p>
-      <input type="radio" name="q2" value="1"> Fazer certo / Fazer as coisas certas<br>
-      <input type="radio" name="q2" value="0"> Fazer rápido / Fazer barato<br>
-    </div>
-
-    <!-- Pergunta 3 -->
-    <div class="question">
-      <p>3. Cargos e salários:</p>
-      <input type="radio" name="q3" value="1"> Organizam funções e remuneração<br>
-      <input type="radio" name="q3" value="0"> Não influenciam motivação<br>
-    </div>
-
-    <!-- Pergunta 4 -->
-    <div class="question">
-      <p>4. RH do passado:</p>
-      <input type="radio" name="q4" value="1"> Burocrático e operacional<br>
-      <input type="radio" name="q4" value="0"> Estratégico<br>
-    </div>
-
-    <!-- Pergunta 5 -->
-    <div class="question">
-      <p>5. RH atual:</p>
-      <input type="radio" name="q5" value="1"> Estratégico e humano<br>
-      <input type="radio" name="q5" value="0"> Apenas folha de pagamento<br>
-    </div>
-
-    <!-- Pergunta 6 -->
-    <div class="question">
-      <p>6. Turnover:</p>
-      <input type="radio" name="q6" value="1"> Rotatividade de funcionários<br>
-      <input type="radio" name="q6" value="0"> Promoção interna<br>
-    </div>
-
-    <!-- Pergunta discursiva -->
-    <div class="question">
-      <p>7. Explique missão, visão e valores:</p>
-      <textarea name="disc1"></textarea>
-    </div>
-
-    <button type="button" onclick="corrigir()">Enviar</button>
-
-  </form>
-
-  <div class="result" id="resultado"></div>
-</div>
-
-<script>
-function corrigir() {
-  let pontos = 0;
-  let total = 6;
-
-  for (let i = 1; i <= total; i++) {
-    let resposta = document.querySelector('input[name="q' + i + '"]:checked');
-    if (resposta && resposta.value == "1") {
-      pontos++;
-    }
-  }
-
-  let resultado = document.getElementById("resultado");
-  resultado.innerHTML = "Você acertou " + pontos + " de " + total + " questões!";
-
-  if (pontos >= 5) {
-    resultado.innerHTML += "<br>🎉 Excelente!";
-  } else if (pontos >= 3) {
-    resultado.innerHTML += "<br>👍 Bom!";
-  } else {
-    resultado.innerHTML += "<br>📚 Precisa estudar mais!";
-  }
 }
-</script>
-
-</body>
-</html>
